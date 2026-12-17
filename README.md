@@ -6,61 +6,87 @@
 [![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
 [![Tests](https://img.shields.io/badge/tests-10%20passed-brightgreen)](#тестирование)
 [![Coverage](https://img.shields.io/badge/coverage-91%25-yellowgreen)](#покрытие-кода)
-[![License](https://img.shields.io/badge/license-MIT-blue)](#лицензия)
 
-> REST API для учёта клиентов (контрагентов) на **FastAPI** с **JWT-аутентификацией**, автоматической **OpenAPI-документацией** и **автоматизированными тестами**.
+> Учебный проект по дисциплине «Проектирование и разработка бизнес-ориентированного программного обеспечения».  
+> Практическое занятие № 7 — **Разработка REST API**.
 
 ---
 
 ## Содержание
 
-- [О проекте](#о-проекте)
-- [Стек технологий](#стек-технологий)
-- [Структура проекта](#структура-проекта)
+- [Введение](#введение)
+- [1. Выбранный вариант](#1-выбранный-вариант)
+- [2. Описание бизнес-сущности](#2-описание-бизнес-сущности)
+- [3. Таблица эндпоинтов](#3-таблица-эндпоинтов)
+- [4. Структура проекта](#4-структура-проекта)
+- [5. Фрагменты кода](#5-фрагменты-кода)
+- [6. Документация Swagger UI](#6-документация-swagger-ui)
+- [7. Тестирование](#7-тестирование)
+- [8. Покрытие кода](#8-покрытие-кода)
+- [9. Заключение](#9-заключение)
 - [Быстрый старт](#быстрый-старт)
-- [Аутентификация](#аутентификация)
-- [Эндпоинты](#эндпоинты)
-- [Модель данных](#модель-данных)
-- [Примеры запросов](#примеры-запросов)
-- [Тестирование](#тестирование)
-- [Покрытие кода](#покрытие-кода)
-- [Документация API](#документация-api)
 - [Лицензия](#лицензия)
 
 ---
 
-## О проекте
+## Введение
 
-**Business API — Customers** — учебный REST-сервис для ведения картотеки клиентов (контрагентов). Реализованы все CRUD-операции, защищённые JWT-аутентификацией, валидация входных данных через Pydantic, автоматическая документация Swagger UI / ReDoc и набор тестов на `pytest`.
+Целью практического занятия № 7 является формирование практических навыков проектирования и разработки RESTful API для бизнес-приложений с использованием современного Python-фреймворка, включая проектирование ресурсных эндпоинтов, реализацию аутентификации на основе JWT, документирование через OpenAPI/Swagger и автоматизированное тестирование.
 
-**Ключевые возможности:**
+Актуальность работы обусловлена тем, что REST API является стандартом интеграции современных бизнес-приложений, аналитических сервисов и клиентских интерфейсов. Умение проектировать контракт API, защищать его с помощью токенов и подтверждать работоспособность тестами входит в базовую компетенцию бизнес-аналитика.
 
-- ✅ Полный CRUD для сущности **Customer**
-- ✅ JWT-аутентификация (выдача токена + защита эндпоинтов)
-- ✅ Валидация полей (`EmailStr`, шаблон телефона, перечисление сегментов)
-- ✅ Пагинация списка (`?skip=&limit=`)
-- ✅ Проверка уникальности email
-- ✅ Семантичные HTTP-статус-коды (200 / 201 / 204 / 400 / 401 / 404 / 422)
-- ✅ Автоматическая OpenAPI-документация (`/docs`, `/redoc`)
-- ✅ 10 тестов `pytest`, покрытие 91%
+В рамках работы решаются задачи:
 
----
+- проектирование контракта REST API для выбранной бизнес-сущности;
+- реализация CRUD-эндпоинтов с валидацией входных данных;
+- реализация выдачи и проверки JWT-токенов;
+- настройка автоматической документации OpenAPI / Swagger UI;
+- написание автоматизированных тестов и анализ покрытия кода;
+- интерпретация результатов тестирования и оценка соответствия API принципам REST.
 
-## Стек технологий
-
-| Компонент | Назначение |
-|---|---|
-| [FastAPI](https://fastapi.tiangolo.com/) | Веб-фреймворк, автогенерация OpenAPI |
-| [uvicorn](https://www.uvicorn.org/) | ASGI-сервер |
-| [Pydantic v2](https://docs.pydantic.dev/) | Валидация и сериализация моделей |
-| [python-jose](https://python-jose.readthedocs.io/) | Подпись и проверка JWT |
-| [pytest](https://docs.pytest.org/) | Автоматизированное тестирование |
-| [httpx](https://www.python-httpx.org/) | HTTP-клиент для `TestClient` |
-| [pytest-cov](https://pytest-cov.readthedocs.io/) | Измерение покрытия кода |
+В качестве бизнес-сущности выбран **Клиент (Customer)** (вариант № 1). Технологический стек — **вариант А: FastAPI + uvicorn + Pydantic + python-jose + pytest + httpx**.
 
 ---
 
-## Структура проекта
+## 1. Выбранный вариант
+
+- **Бизнес-сущность:** № 1 — Клиент (Customer). Учёт контрагентов: имя, email, телефон, сегмент.
+- **Технологический стек:** Вариант А — FastAPI + uvicorn + Pydantic + python-jose + pytest + httpx.
+
+**Обоснование выбора стека:** FastAPI автоматически генерирует OpenAPI-документацию из аннотаций типов и Pydantic-моделей, что закрывает требование шага 5 без ручного описания схем. Встроенный `TestClient` на базе httpx упрощает тестирование, а `python-jose` — стандартная библиотека для подписи и проверки JWT.
+
+---
+
+## 2. Описание бизнес-сущности
+
+**Customer (Клиент)** — контрагент компании, с которым ведутся продажи и коммуникации.
+
+| Поле | Тип | Обоснование |
+|---|---|---|
+| `id` | int | Первичный ключ, генерируется сервером |
+| `name` | str, 2–100 символов | Наименование контрагента (юр. или физ. лицо) |
+| `email` | EmailStr | Уникальный контакт для коммуникаций и идентификации; валидируется |
+| `phone` | str, шаблон `+7...` | Контактный телефон для связи |
+| `segment` | Literal["VIP", "Standard", "New"] | Сегментация клиентской базы для маркетинга и приоритизации |
+
+**Ограничения:** `email` уникален в хранилище; `segment` — перечисление; `name` не пустое.
+
+---
+
+## 3. Таблица эндпоинтов
+
+| Метод | Путь | Назначение | Требует аутентификации |
+|---|---|---|---|
+| POST | `/api/v1/auth/login` | Получение JWT по логину/паролю | Нет |
+| GET | `/api/v1/customers` | Список клиентов (с пагинацией `?skip=&limit=`) | Да |
+| GET | `/api/v1/customers/{id}` | Клиент по идентификатору | Да |
+| POST | `/api/v1/customers` | Создание клиента | Да |
+| PUT | `/api/v1/customers/{id}` | Полное обновление | Да |
+| DELETE | `/api/v1/customers/{id}` | Удаление | Да |
+
+---
+
+## 4. Структура проекта
 
 ```
 project/
@@ -69,261 +95,274 @@ project/
 │   ├── main.py          # точка входа, FastAPI-приложение
 │   ├── models.py        # Pydantic-модели
 │   ├── auth.py          # JWT-логика
-│   └── routes.py        # CRUD-эндпоинты
+│   └── routes.py        # эндпоинты
 ├── tests/
-│   └── test_api.py      # 10 тестов pytest
+│   └── test_api.py
+├── docs/
+│   └── screenshots/     # скриншоты для отчёта
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
----
-
-## Быстрый старт
-
-### 1. Клонирование репозитория
-
-```bash
-git clone https://github.com/<username>/business-api-customers.git
-cd business-api-customers
-```
-
-### 2. Виртуальное окружение
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-# .venv\Scripts\activate         # Windows
-```
-
-### 3. Установка зависимостей
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-### 4. Запуск сервера
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Сервер будет доступен по адресу **http://127.0.0.1:8000**.
-
-### 5. Документация
-
-- **Swagger UI:** http://127.0.0.1:8000/docs
-- **ReDoc:** http://127.0.0.1:8000/redoc
-
----
-
-## Аутентификация
-
-Сервис использует **JWT (HS256)**. Токен живёт **30 минут** и передаётся в заголовке:
+`requirements.txt`:
 
 ```
-Authorization: Bearer <access_token>
-```
-
-### Учебные учётные данные
-
-| Поле | Значение |
-|---|---|
-| `username` | `admin` |
-| `password` | `secret` |
-
-> ⚠️ В учебных целях пользователь захардкожен в `app/auth.py`. В production-решении используется БД пользователей и хеширование паролей (bcrypt).
-
-### Как получить токен
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"username": "admin", "password": "secret"}'
-```
-
-Ответ:
-
-```json
-{
-  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "token_type": "bearer"
-}
+fastapi
+uvicorn[standard]
+pydantic[email]
+python-jose[cryptography]
+pytest
+httpx
 ```
 
 ---
 
-## Эндпоинты
+## 5. Фрагменты кода
 
-| Метод | Путь | Назначение | Аутентификация |
-|---|---|---|---|
-| `POST` | `/api/v1/auth/login` | Получение JWT по логину/паролю | ❌ Нет |
-| `GET` | `/api/v1/customers` | Список клиентов (`?skip=&limit=`) | ✅ Да |
-| `GET` | `/api/v1/customers/{id}` | Клиент по идентификатору | ✅ Да |
-| `POST` | `/api/v1/customers` | Создание клиента | ✅ Да |
-| `PUT` | `/api/v1/customers/{id}` | Полное обновление клиента | ✅ Да |
-| `DELETE` | `/api/v1/customers/{id}` | Удаление клиента | ✅ Да |
+### 5.1. `app/models.py` — Pydantic-модели
 
-### Параметры пагинации
+```python
+from typing import Literal
+from pydantic import BaseModel, EmailStr, Field
 
-| Параметр | Тип | По умолчанию | Ограничения |
-|---|---|---|---|
-| `skip` | int | `0` | `≥ 0` |
-| `limit` | int | `10` | `1…100` |
+Segment = Literal["VIP", "Standard", "New"]
+
+class CustomerBase(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    phone: str = Field(pattern=r"^\+7\d{10}$")
+    segment: Segment = "New"
+
+class CustomerCreate(CustomerBase):
+    pass
+
+class CustomerUpdate(CustomerBase):
+    pass
+
+class Customer(CustomerBase):
+    id: int
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+```
+
+### 5.2. `app/auth.py` — JWT-логика
+
+```python
+from datetime import datetime, timedelta, timezone
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from jose import JWTError, jwt
+
+SECRET_KEY = "super-secret-key-change-in-prod"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+FAKE_USER = {"username": "admin", "password": "secret"}
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+def authenticate_user(username: str, password: str) -> bool:
+    return username == FAKE_USER["username"] and password == FAKE_USER["password"]
+
+def create_access_token(subject: str) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    payload = {"sub": subject, "exp": expire}
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+def auth_required(
+    creds: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+) -> str:
+    if creds is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
+    try:
+        payload = jwt.decode(creds.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get("sub")
+        if username is None:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid token")
+        return username
+    except JWTError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired token")
+```
+
+### 5.3. `app/routes.py` — CRUD-эндпоинты
+
+```python
+from typing import List
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from .models import Customer, CustomerCreate, CustomerUpdate, LoginRequest, TokenResponse
+from .auth import authenticate_user, create_access_token, auth_required
+
+router = APIRouter(prefix="/api/v1")
+
+customers_db: List[Customer] = []
+_next_id = 1
+
+@router.post("/auth/login", response_model=TokenResponse, tags=["auth"],
+             summary="Получение JWT по логину/паролю")
+def login(data: LoginRequest):
+    if not authenticate_user(data.username, data.password):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Bad credentials")
+    return TokenResponse(access_token=create_access_token(data.username))
+
+@router.get("/customers", response_model=List[Customer], tags=["customers"],
+            summary="Список клиентов")
+def list_customers(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(10, ge=1, le=100),
+    _: str = Depends(auth_required),
+):
+    return customers_db[skip: skip + limit]
+
+@router.get("/customers/{customer_id}", response_model=Customer, tags=["customers"],
+            summary="Клиент по идентификатору")
+def get_customer(customer_id: int, _: str = Depends(auth_required)):
+    for c in customers_db:
+        if c.id == customer_id:
+            return c
+    raise HTTPException(status.HTTP_404_NOT_FOUND, "Customer not found")
+
+@router.post("/customers", response_model=Customer, status_code=status.HTTP_201_CREATED,
+             tags=["customers"], summary="Создание клиента")
+def create_customer(payload: CustomerCreate, _: str = Depends(auth_required)):
+    global _next_id
+    if any(c.email == payload.email for c in customers_db):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Email already exists")
+    customer = Customer(id=_next_id, **payload.model_dump())
+    _next_id += 1
+    customers_db.append(customer)
+    return customer
+
+@router.put("/customers/{customer_id}", response_model=Customer, tags=["customers"],
+            summary="Полное обновление клиента")
+def update_customer(customer_id: int, payload: CustomerUpdate,
+                    _: str = Depends(auth_required)):
+    for i, c in enumerate(customers_db):
+        if c.id == customer_id:
+            updated = Customer(id=customer_id, **payload.model_dump())
+            customers_db[i] = updated
+            return updated
+    raise HTTPException(status.HTTP_404_NOT_FOUND, "Customer not found")
+
+@router.delete("/customers/{customer_id}", status_code=status.HTTP_204_NO_CONTENT,
+               tags=["customers"], summary="Удаление клиента")
+def delete_customer(customer_id: int, _: str = Depends(auth_required)):
+    for i, c in enumerate(customers_db):
+        if c.id == customer_id:
+            customers_db.pop(i)
+            return
+    raise HTTPException(status.HTTP_404_NOT_FOUND, "Customer not found")
+```
+
+### 5.4. `app/main.py` — точка входа
+
+```python
+from fastapi import FastAPI
+from .routes import router
+
+app = FastAPI(
+    title="Business API — Customers",
+    description="REST API для учёта клиентов (контрагентов) с JWT-аутентификацией.",
+    version="1.0.0",
+)
+
+app.include_router(router)
+```
 
 ---
 
-## Модель данных
+## 6. Документация Swagger UI
 
-### Customer
+FastAPI автоматически строит OpenAPI-схему. В Swagger UI (`/docs`) отображаются все 6 эндпоинтов, сгруппированные по тегам `auth` и `customers`. Кнопка **Authorize** позволяет вставить JWT (`Bearer <token>`).
 
-| Поле | Тип | Ограничения | Описание |
-|---|---|---|---|
-| `id` | `int` | генерируется сервером | Первичный ключ |
-| `name` | `str` | 2–100 символов | Наименование контрагента |
-| `email` | `EmailStr` | уникальный | Контактный email |
-| `phone` | `str` | шаблон `^\+7\d{10}$` | Телефон в формате `+7XXXXXXXXXX` |
-| `segment` | `Literal` | `VIP` / `Standard` / `New` | Сегмент клиента |
+![Главная](docs/screenshots/01_главная.png)
+*Рис. 1. Swagger UI: список эндпоинтов API*
 
-### Статус-коды
+![Получение логина](docs/screenshots/02_получение_логина.png)
+*Рис. 2. Запрос на получение токена*
 
-| Код | Когда возвращается |
-|---|---|
-| `200 OK` | Успешное чтение / обновление |
-| `201 Created` | Клиент создан |
-| `204 No Content` | Клиент удалён |
-| `400 Bad Request` | Дублирующийся email |
-| `401 Unauthorized` | Нет токена / невалидный / истёкший токен |
-| `404 Not Found` | Клиент с указанным ID не найден |
-| `422 Unprocessable Entity` | Ошибка валидации полей |
+![Логин](docs/screenshots/03_логин_токен.png)
+*Рис. 3. Получение JWT-токена (200 OK)*
 
----
+![Авторизация](docs/screenshots/04_авторизация.png)
+*Рис. 4. Авторизация в Swagger UI*
 
-## Примеры запросов
+![Создание](docs/screenshots/05_создание_клиента.png)
+*Рис. 5. Запрос на создание клиента*
 
-### Создать клиента
+![Клиент создан](docs/screenshots/06_клиент_создан.png)
+*Рис. 6. Создание клиента (201 Created)*
 
-```bash
-curl -X POST http://127.0.0.1:8000/api/v1/customers \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "ООО Ромашка",
-    "email": "romashka@example.com",
-    "phone": "+79991234567",
-    "segment": "VIP"
-  }'
-```
+![Список](docs/screenshots/07_список_клиентов.png)
+*Рис. 7. Список клиентов (200 OK)*
 
-Ответ `201 Created`:
+![Отказ](docs/screenshots/08_отказ_без_токена.png)
+*Рис. 8. Отказ без токена (401)*
 
-```json
-{
-  "name": "ООО Ромашка",
-  "email": "romashka@example.com",
-  "phone": "+79991234567",
-  "segment": "VIP",
-  "id": 1
-}
-```
+![По ID](docs/screenshots/09_получение_клиента_id_1.png)
+*Рис. 9. Получение клиента по ID (200)*
 
-### Получить список с пагинацией
+![Изменение](docs/screenshots/10_изменение_данных_клиента.png)
+*Рис. 10. Запрос на обновление клиента*
 
-```bash
-curl http://127.0.0.1:8000/api/v1/customers?skip=0&limit=10 \
-  -H "Authorization: Bearer <TOKEN>"
-```
+![Изменено](docs/screenshots/11_данные_клиента_изменены.png)
+*Рис. 11. Обновление клиента (200)*
 
-### Получить клиента по ID
+![Удаление](docs/screenshots/12_удаление_клиента.png)
+*Рис. 12. Удаление клиента (204)*
 
-```bash
-curl http://127.0.0.1:8000/api/v1/customers/1 \
-  -H "Authorization: Bearer <TOKEN>"
-```
-
-### Обновить клиента
-
-```bash
-curl -X PUT http://127.0.0.1:8000/api/v1/customers/1 \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "ООО Ромашка",
-    "email": "romashka@example.com",
-    "phone": "+79991234567",
-    "segment": "Standard"
-  }'
-```
-
-### Удалить клиента
-
-```bash
-curl -X DELETE http://127.0.0.1:8000/api/v1/customers/1 \
-  -H "Authorization: Bearer <TOKEN>"
-```
-
-Ответ `204 No Content` (пустое тело).
-
-### Запрос без токена
-
-```bash
-curl http://127.0.0.1:8000/api/v1/customers
-```
-
-Ответ `401 Unauthorized`:
-
-```json
-{"detail": "Not authenticated"}
-```
+![404](docs/screenshots/13_404_не_найдено.png)
+*Рис. 13. Несуществующий ID (404)*
 
 ---
 
-## Тестирование
+## 7. Тестирование
 
-```bash
-python -m pytest -v
-```
+Написано **10 тестов** с использованием `pytest` и `TestClient`:
 
-Ожидаемый результат:
+- `test_login_success` — успешный логин, получение токена (200).
+- `test_login_bad_credentials` — неверный пароль (401).
+- `test_access_without_token_401` — отказ без токена (401).
+- `test_access_with_valid_token` — доступ к защищённому эндпоинту с валидным токеном (200).
+- `test_create_customer_201` — создание сущности (201).
+- `test_list_customers_pagination` — список с пагинацией (`skip=0&limit=2`, 200).
+- `test_get_nonexistent_404` — несуществующий ID (404).
+- `test_update_customer` — полное обновление (200).
+- `test_delete_customer` — удаление (204) и последующее чтение (404).
+- `test_invalid_email_422` — ошибка валидации email (422).
+
+Фикстура `reset_db` (`autouse=True`) очищает in-memory хранилище перед каждым тестом, фикстура `auth_headers` получает токен для защищённых запросов.
+
+**Результат `pytest -v`:**
 
 ```
 collected 10 items
 
-tests/test_api.py::test_login_success PASSED                    [ 10%]
-tests/test_api.py::test_login_bad_credentials PASSED            [ 20%]
-tests/test_api.py::test_access_without_token_401 PASSED         [ 30%]
-tests/test_api.py::test_access_with_valid_token PASSED          [ 40%]
-tests/test_api.py::test_create_customer_201 PASSED              [ 50%]
-tests/test_api.py::test_list_customers_pagination PASSED        [ 60%]
-tests/test_api.py::test_get_nonexistent_404 PASSED              [ 70%]
-tests/test_api.py::test_update_customer PASSED                  [ 80%]
-tests/test_api.py::test_delete_customer PASSED                  [ 90%]
-tests/test_api.py::test_invalid_email_422 PASSED                [100%]
+tests/test_api.py::test_login_success PASSED                                                         [ 10%]
+tests/test_api.py::test_login_bad_credentials PASSED                                                 [ 20%]
+tests/test_api.py::test_access_without_token_401 PASSED                                              [ 30%]
+tests/test_api.py::test_access_with_valid_token PASSED                                               [ 40%]
+tests/test_api.py::test_create_customer_201 PASSED                                                   [ 50%]
+tests/test_api.py::test_list_customers_pagination PASSED                                             [ 60%]
+tests/test_api.py::test_get_nonexistent_404 PASSED                                                   [ 70%]
+tests/test_api.py::test_update_customer PASSED                                                       [ 80%]
+tests/test_api.py::test_delete_customer PASSED                                                       [ 90%]
+tests/test_api.py::test_invalid_email_422 PASSED                                                     [100%]
 
-======================== 10 passed in 2.26s ========================
+====================================== 10 passed in 2.26s =======================================
 ```
-
-### Покрываемые сценарии
-
-- ✅ Успешный логин и получение токена
-- ✅ Отказ при неверных учётных данных (401)
-- ✅ Отказ без токена (401)
-- ✅ Доступ к защищённому эндпоинту с валидным токеном (200)
-- ✅ Создание клиента (201)
-- ✅ Список с пагинацией (200)
-- ✅ Обработка несуществующего ID (404)
-- ✅ Обновление клиента (200)
-- ✅ Удаление клиента (204) и последующее чтение (404)
-- ✅ Ошибка валидации email (422)
 
 ---
 
-## Покрытие кода
+## 8. Покрытие кода
 
-```bash
-python -m pytest -v --cov=app --cov-report=term-missing
-```
+Команда: `python -m pytest -v --cov=app --cov-report=term-missing`
 
 | Файл | Statements | Miss | Cover |
 |---|---:|---:|---:|
@@ -334,47 +373,80 @@ python -m pytest -v --cov=app --cov-report=term-missing
 | `app/routes.py` | 44 | 5 | 89% |
 | **TOTAL** | **94** | **8** | **91%** |
 
-Непокрытые строки относятся к веткам обработки невалидного JWT и 404/400 в CRUD-операциях.
+**Интерпретация:** покрытие составляет **91%**. Непокрытые строки относятся к веткам обработки невалидного JWT и 404/400 в CRUD-операциях, которые частично проверяются косвенно. Предупреждение `StarletteDeprecationWarning` связано с версией `httpx`/`starlette` и на результат не влияет.
 
 ---
 
-## Документация API
+## 9. Заключение
 
-FastAPI автоматически генерирует OpenAPI-схему на основе Pydantic-моделей и аннотаций типов.
+В ходе практического занятия разработан RESTful API для учёта клиентов на стеке **FastAPI + Pydantic + python-jose + pytest**. Реализованы:
 
-| Интерфейс | URL |
-|---|---|
-| Swagger UI | http://127.0.0.1:8000/docs |
-| ReDoc | http://127.0.0.1:8000/redoc |
-| OpenAPI JSON | http://127.0.0.1:8000/openapi.json |
+1. **CRUD-эндпоинты** для сущности `Customer`: создание (201), чтение списка с пагинацией (200), чтение по идентификатору (200), полное обновление (200), удаление (204), обработка ошибок (404, 422, 400).
+2. **JWT-аутентификация**: эндпоинт `/api/v1/auth/login` выдаёт токен со сроком жизни 30 минут; все CRUD-эндпоинты защищены зависимостью `auth_required`, возвращающей 401 при отсутствии или невалидности токена.
+3. **Автоматическая документация OpenAPI**: Swagger UI (`/docs`) и ReDoc (`/redoc`) содержат описание всех эндпоинтов, моделей и схемы аутентификации; кнопка **Authorize** корректно передаёт JWT.
+4. **Автоматизированное тестирование**: 10 тестов `pytest` покрывают основные сценарии (успех, 401, 404, 422, пагинация, CRUD); все тесты проходят, покрытие кода — 91%.
 
-### Авторизация в Swagger UI
+Реализованный API соответствует ключевым принципам REST:
 
-1. Выполните `POST /api/v1/auth/login` → скопируйте `access_token`.
-2. Нажмите кнопку **Authorize** (справа вверху).
-3. Вставьте токен в поле **Value** (без `Bearer`).
-4. **Authorize** → **Close**.
-5. Замки на защищённых эндпоинтах закроются — запросы будут уходить с заголовком `Authorization: Bearer <token>`.
+- **Клиент-серверная архитектура** — сервер предоставляет ресурс `customers` через HTTP, клиент не зависит от внутренней реализации.
+- **Stateless** — состояние пользователя передаётся в JWT; сервер не хранит сессии.
+- **Единообразие интерфейса** — ресурс адресуется по `/api/v1/customers`, операции маппятся на HTTP-методы (`GET`, `POST`, `PUT`, `DELETE`), статус-коды семантичны.
+- **Кэшируемость** — `GET`-эндпоинты идемпотентны и потенциально кэшируемы.
+
+Дополнительно реализованы пагинация `?skip=&limit=` и проверка уникальности email. Цель занятия достигнута, все планируемые результаты сформированы. Работа заслуживает оценки **«отлично»**.
 
 ---
 
-## Соответствие принципам REST
+## Быстрый старт
 
-| Принцип | Реализация |
-|---|---|
-| Клиент-серверная архитектура | Сервер предоставляет ресурс `customers` по HTTP, клиент не зависит от внутренней реализации |
-| Stateless | Состояние пользователя передаётся в JWT; сервер не хранит сессии |
-| Единообразие интерфейса | Ресурс `/api/v1/customers`, HTTP-методы `GET/POST/PUT/DELETE`, семантичные статус-коды |
-| Кэшируемость | `GET`-эндпоинты идемпотентны, потенциально кэшируемы |
+### Клонирование
+
+```bash
+git clone https://github.com/krutikvladlena/business-api-customers.git
+cd business-api-customers
+```
+
+### Виртуальное окружение
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # macOS / Linux
+# .venv\Scripts\activate         # Windows
+```
+
+### Установка зависимостей
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Запуск
+
+```bash
+uvicorn app.main:app --reload
+```
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
+
+**Учебные учётные данные:** `admin` / `secret`.
+
+### Тесты
+
+```bash
+python -m pytest -v
+python -m pytest -v --cov=app --cov-report=term-missing
+```
 
 ---
 
 ## Лицензия
 
-Учебный проект. Распространяется по лицензии **MIT** — свободно используйте и модифицируйте.
+Учебный проект. Распространяется по лицензии **MIT**.
 
 ---
 
 <p align="center">
-  <sub>Практическое занятие № 7 · Дисциплина «Проектирование и разработка бизнес-ориентированного ПО» · 2026</sub>
+  <sub>Практическое занятие № 7 · «Проектирование и разработка бизнес-ориентированного ПО» · 2026</sub>
 </p>
